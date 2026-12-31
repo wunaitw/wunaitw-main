@@ -642,7 +642,7 @@ function render(){
   if(!uLat){
     const allItems=applyF(D.map(a=>({...a,dist:null})));
     const buyItems=allItems.filter(a=>a.buyUrl);
-    const showingAll=window._showAllSpots||false;
+    const showingAll=window._showAllSpots??(buyItems.length<20);
     const items=showingAll?allItems:buyItems;
     if(allItems.length===0){
       mc.innerHTML=bF()+'<div style="text-align:center;padding:40px 16px;color:var(--muted)">找不到符合條件的景點 😅<br><small>試試放寬篩選條件</small></div>';
@@ -927,7 +927,7 @@ const H=[
 {id:'h16',name:'薆悅酒店野柳渡假館',region:'新北市',lat:25.2013,lng:121.6901,emoji:'🌊',addr:'新北市萬里區野柳里港東路162號之2',price:'平日約$3,500起 / 假日約$5,500起',note:'北海岸最佳親子飯店！400坪親子遊戲室有球池＋Switch電玩機台，一旁就是野柳地質公園女王頭，頂樓可看海景，搭配龜吼漁港吃海鮮，退房後順遊野柳、金山，北海岸二日遊最佳基地',tags:['親子遊戲室','海景','北海岸'],ivyUrl:'',url:'https://yehliu.inhousehotel.com/'},
 {id:'h17',name:'新竹煙波大飯店湖濱館',region:'新竹',lat:24.7859,lng:121.0057,emoji:'🏨',addr:'新竹市香山區五福路二段171號',price:'平日約$3,500起 / 假日約$5,000起',note:'新竹親子飯店首選！大型游泳池＋兒童戲水區，湖景絕美，早餐豐盛，交通便利，鄰近新竹市區景點，是新竹親子一日遊或二日遊的好基地',tags:['游泳池','湖景','早餐','親子友善'],ivyUrl:'',url:'https://www.lakeshore.com.tw/'},
 {id:'h18',name:'大板根森林溫泉酒店',region:'新北市',lat:24.8743,lng:121.4812,emoji:'🌿',addr:'新北市三峽區插角里88號',price:'平日約$3,500起 / 假日約$5,500起',note:'新北三峽超人氣森林親子住宿！百年大板根榕樹生態奇景，有溫泉可泡，搭配三峽老街、鶯歌一日遊，森林步道芬多精滿點，適合全家入住放鬆',tags:['溫泉','森林','親子友善'],ivyUrl:'',url:'https://www.dban.com.tw/'},
-{id:'h19',name:'夜宿XPARK水族館',region:'桃園市',lat:24.9881,lng:121.3117,emoji:'🐠',addr:'桃園市中壢區高鐵南路一段126號',price:'平日約$5,000起 / 假日約$8,000起',note:'台灣唯一水族館主題住宿！入住可感受水族館夜間神秘氛圍，含隔日入園門票，鄰近高鐵桃園站，親子必住夢幻體驗',tags:['主題住宿','水族館','親子友善'],ivyUrl:'',url:'https://www.xpark.com.tw/',buyUrl:'https://afflink.one/s/wZrgw'},
+{id:'h19',name:'夜宿XPARK水族館',region:'桃園市',lat:24.9881,lng:121.3117,emoji:'🐠',addr:'桃園市中壢區高鐵南路一段126號',price:'平日約$5,000起 / 假日約$8,000起',note:'台灣唯一水族館主題住宿！入住可感受水族館夜間神秘氛圍，含隔日入園門票，鄰近高鐵桃園站，親子必住夢幻體驗',tags:['主題住宿','水族館','親子友善'],ivyUrl:'',url:'https://www.xpark.com.tw/',buyUrl:''},
 {id:'h20',name:'日光森林親子民宿',region:'台南市',lat:23.0034,lng:120.1612,emoji:'🌲',addr:'台南市安平區州平二街1巷28號',price:'依房型，請見官網',note:'台南安平超人氣親子民宿！充滿自然森林風格，有兒童遊戲區、親子設施，鄰近台南安平景點（安平古堡、漁光島、樹屋），適合親子家庭留宿台南',tags:['親子友善','台南','自然森林'],ivyUrl:'',url:'https://sunlightforest.tnbnb.com.tw'},
 {id:'h21',name:'海比尼斯親子民宿（墾丁）',region:'屏東',lat:21.9512,lng:120.7234,emoji:'🌊',addr:'屏東縣車城鄉保新路65號',price:'依房型，請見官網',note:'墾丁車城超棒親子民宿！距海生館只要5分鐘，有兒童戲水設施，適合墾丁親子一日遊住宿基地，鄰近鹿ㄦ島水豚園區、看海美術館',tags:['親子友善','屏東','墾丁'],ivyUrl:'',url:'https://happiness.hi-bnb.com'},
 {id:'h22',name:'泰安觀止溫泉會館（苗栗）',region:'苗栗',lat:24.4234,lng:120.8712,emoji:'♨️',addr:'苗栗縣泰安鄉圓墩58號',price:'平日約$4,500起 / 假日約$6,500起',note:'台灣最美溫泉會館之一！全館日式禪風設計，有山景和谷景房，湯屋泡湯超舒適，親子餐廳、戶外活動豐富，注意：寵物不可落地（可入場但需抱著或使用推車），鄰近大安溪，搭配泰安溫泉鄉規劃苗栗二日遊',tags:['溫泉','寵物不可落地','親子友善'],ivyUrl:'',url:'https://www.papawaqa.com.tw/'}
