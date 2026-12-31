@@ -10,16 +10,17 @@ $('reg').innerHTML='<option value="">全台</option>'+regs.map(r=>`<option>${esc
 const dist=a=>{const k=Math.PI/180,x=(a.lat-S.pos[0])*k,y=(a.lng-S.pos[1])*k,h=Math.sin(x/2)**2+Math.cos(a.lat*k)*Math.cos(S.pos[0]*k)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
 const map=a=>a.mapUrl||'https://maps.google.com/?q='+encodeURIComponent(a.mQ);
 const star=a=>`<button class="st" data-s="${a.id}" aria-pressed="${sv.includes(a.id)}" aria-label="收藏 ${esc(a.name)}">${sv.includes(a.id)?'★':'☆'}</button>`;
-const lnk=a=>`<div class="act"><a href="${map(a)}" target="_blank" rel="noopener">看地圖</a>${a.buyUrl?`<a class="buy" href="${esc(a.buyUrl)}" target="_blank" rel="noopener sponsored">線上購票</a>`:`<a href="${esc(a.url)}" target="_blank" rel="noopener">看官網</a>`}</div>`;
+const plat=u=>/klook/i.test(u)?'Klook':/kkday/i.test(u)?'KKday':'',buys=a=>[a.buyUrl,a.buyUrl2].filter(Boolean).map(u=>`<a class="buy" data-p="${plat(u)||'other'}" href="${esc(u)}" target="_blank" rel="noopener sponsored">${plat(u)?plat(u)+' 購票':'線上購票'}</a>`).join('');
+const lnk=a=>`<div class="act"><a href="${map(a)}" target="_blank" rel="noopener">看地圖</a>${a.buyUrl?buys(a):`<a href="${esc(a.url)}" target="_blank" rel="noopener">看官網</a>`}</div>`;
 function ncard(a){const env=a.env==='indoor'?'室內':a.env==='outdoor'?'戶外':'室內和戶外';
 return `<article class="it"><div class="hd"><h3>${esc(a.emoji)} ${esc(a.name)}${a.new?'<span class="new">新</span>':''}</h3>${star(a)}</div><div class="meta">${esc(a.region)}，${env}，${esc(a.lo)} 歲以上${S.pos?'，距離 '+dist(a).toFixed(1)+' 公里':''}</div>
 <div class="ln"><b>${esc(a.hours)}</b></div><div class="ln">${esc(a.ticket)}</div>
-<details ${S.spot===a.id?'open':''}><summary>Ivy 的介紹</summary><p>${esc(a.note)}</p><p class="meta">${esc(a.dates)}\n${esc(a.addr)}</p>${a.ivyUrl?`<p><a href="${esc(a.ivyUrl)}" target="_blank" rel="noopener">看 Ivy 的遊記</a></p>`:''}<p><button class="lk" data-sh="${a.id}">分享這個景點</button></p></details>${lnk(a)}</article>`}
+<details ${S.spot===a.id?'open':''}><summary>Ivy 的介紹</summary><p>${esc(a.note)}</p><p class="meta">${esc(a.dates)}\n${esc(a.addr)}</p>${a.buyUrl?`<p><a href="${esc(a.url)}" target="_blank" rel="noopener">看官網</a></p>`:''}${a.ivyUrl?`<p><a href="${esc(a.ivyUrl)}" target="_blank" rel="noopener">看 Ivy 的遊記</a></p>`:''}<p><button class="lk" data-sh="${a.id}">分享這個景點</button></p></details>${lnk(a)}</article>`}
 function card(a){const c=a.cny,env=a.env==='indoor'?'室內':a.env==='outdoor'?'戶外':'室內和戶外';
 return `<article class="it"><div class="hd"><h3>${esc(a.emoji)} ${esc(a.name)}</h3>${star(a)}</div><div class="meta">${esc(a.region)}，${env}，${a.pR==='free'?'免費':esc(a.lo)+' 歲以上'}${S.pos?'，距離 '+dist(a).toFixed(1)+' 公里':''}</div>
 <div class="wk">${DAYS.map(d=>`<i class="${c.o.includes(d[0])?'o':''}${d[0]===S.d?' now':''}" aria-label="${d[1]}${c.o.includes(d[0])?'有開':'休息'}">${d[1]}</i>`).join('')}</div>
 ${c.h?`<div>過年時間 ${esc(c.h)}</div>`:''}${c.e?`<div class="ev">${esc(c.e)}</div>`:''}
-<div class="act"><a href="${map(a)}" target="_blank" rel="noopener">看地圖</a>${a.buyUrl?`<a class="buy" href="${esc(a.buyUrl)}" target="_blank" rel="noopener sponsored">線上購票</a>`:`<a href="${esc(a.url)}" target="_blank" rel="noopener">看官網</a>`}</div>
+<div class="act"><a href="${map(a)}" target="_blank" rel="noopener">看地圖</a>${a.buyUrl?buys(a):`<a href="${esc(a.url)}" target="_blank" rel="noopener">看官網</a>`}</div>
 ${c.u?`<div class="src">過年時間於 ${esc(c.u)} 確認</div>`:''}</article>`}
 let all=false,cap=20;
 function tiles(L,on,k){$('days').innerHTML=L.map(x=>`<button class="day" data-${k}="${x[0]}" aria-pressed="${x[0]===on}">${x[1]}<span>${x[2]}</span></button>`).join('')}
@@ -67,7 +68,7 @@ function info(){$('other').innerHTML=INFO.replace(/%D%/g,D.length).replace(/%R%/
 function locate(ok){if(S.pos){ok();return}if(!navigator.geolocation){toast('這個瀏覽器不支援定位，請改選縣市。');return}navigator.geolocation.getCurrentPosition(p=>{S.pos=[p.coords.latitude,p.coords.longitude];ok()},()=>toast('沒有取得位置。請允許定位，或改選縣市。'),{timeout:10000})}
 let tt;function toast(m){const x=$('toast');x.textContent=m;x.className='on';clearTimeout(tt);tt=setTimeout(()=>x.className='',2800)}
 function send(x,u){if(navigator.share)navigator.share({title:x,text:x,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(x+'\n'+u).then(()=>toast('已複製，可以貼給家人了')).catch(()=>toast('請手動複製網址'));else toast('請手動複製網址')}
-document.addEventListener('click',e=>{const l=e.target.closest('a.buy');if(l&&window.gtag)gtag('event','buy_click',{item:(l.closest('.it')||l).querySelector('h3')?.textContent.trim()});
+document.addEventListener('click',e=>{const l=e.target.closest('a.buy');if(l&&window.gtag)gtag('event','buy_click',{platform:l.dataset.p||'',item:(l.closest('.it')||l).querySelector('h3')?.textContent.trim()});
 const b=e.target.closest('button');if(!b)return;
 if(b.dataset.tab){const t=b.dataset.tab;S.spot=0;Object.assign(O,{k:'',kid:false,play:false,book:false,pool:false,hi:false});if(t==='fav'){S.fav=true;S.m='n';cap=20;setTab('spot')}else{if(t==='spot')S.fav=false;setTab(t)}return}
 if(b.dataset.o){const k=b.dataset.o;if(k==='near'&&!(O.near&&S.pos))locate(()=>{O.near=true;olist()});else{O[k]=!O[k];oc=20;olist()}return}
